@@ -73,7 +73,7 @@ def test_write_without_key_is_401(client, new_map):
 def test_delete_without_key_is_401(client, new_map):
     map_id = client.post("/maps", json=new_map, headers=KEY).json()["id"]
     assert client.delete(f"/maps/{map_id}").status_code == 401
-    assert client.get(f"/maps/{map_id}").status_code == 200  # still there
+    assert client.get(f"/maps/{map_id}").status_code == 200
 
 
 def test_missing_field_is_422(client, new_map):
@@ -101,9 +101,12 @@ def test_unknown_source_is_422(client, new_map):
     assert client.post("/maps", json=new_map, headers=KEY).status_code == 422
     assert client.get("/maps").json() == []
 
-
 def test_flush_loads_demo_maps(client):
     response = client.post("/flush", headers=KEY)
     assert response.status_code == 200
     names = [m["name"] for m in client.get("/maps").json()]
     assert "Klassenraum SLAM" in names and "Klassenraum Baseline" in names
+
+def test_viewer_is_allowed_to_read(client):
+    response = client.get("/maps", headers={"Origin": "http://localhost:5173"})
+    assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
