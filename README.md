@@ -124,6 +124,6 @@ src/backend/
   schemas/      request/response classes (like DTOs in C#)
   routers/      the endpoints (like controllers in C#)
   tests/        pytest tests
-data/           example request (example_map.json)
+data/           example request (test.json)
 docs/           ERM + RM diagram
 ```
